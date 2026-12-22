@@ -1,0 +1,22 @@
+{
+  "name": "mh-all",
+  "description": "Installs everything in this marketplace.",
+  "dependencies": [
+    "mh-harness",
+    "matt",
+    "emil",
+    "vercel",
+    "stripe",
+    "mobbin",
+    "refactoring-ui",
+    "find-skills",
+    {
+      "name": "sentry",
+      "marketplace": "claude-plugins-official"
+    },
+    {
+      "name": "frontend-design",
+      "marketplace": "claude-plugins-official"
+    }
+  ]
+}

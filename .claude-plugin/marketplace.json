@@ -1,8 +1,103 @@
 {
   "name": "mh-local",
-  "description": "MH's local Claude Code plugins.",
-  "owner": { "name": "Neo" },
+  "description": "MH's Claude Code plugins: own harness plus third-party skills.",
+  "owner": {
+    "name": "Neo"
+  },
+  "allowCrossMarketplaceDependenciesOn": [
+    "claude-plugins-official"
+  ],
   "plugins": [
-    { "name": "mh-harness", "source": "./", "description": "MH's Claude Code harness built on an adapted pstack core." }
+    {
+      "name": "mh-harness",
+      "source": "./",
+      "description": "MH's Claude Code harness built on an adapted pstack core."
+    },
+    {
+      "name": "mh-all",
+      "source": "./bundle",
+      "description": "Installs everything in this marketplace."
+    },
+    {
+      "name": "matt",
+      "description": "mattpocock/skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mattpocock/skills.git",
+        "path": "skills"
+      },
+      "skills": [
+        "./engineering/",
+        "./productivity/",
+        "./misc/",
+        "./in-progress/"
+      ]
+    },
+    {
+      "name": "emil",
+      "description": "emilkowalski/skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/emilkowalski/skills.git",
+        "path": "skills"
+      },
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "vercel",
+      "description": "Selected vercel-labs/agent-skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/vercel-labs/agent-skills.git",
+        "path": "skills"
+      },
+      "skills": [
+        "./react-best-practices",
+        "./web-design-guidelines"
+      ]
+    },
+    {
+      "name": "stripe",
+      "description": "Selected stripe/ai skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/stripe/ai.git",
+        "path": "skills"
+      },
+      "skills": [
+        "./stripe-best-practices",
+        "./stripe-projects"
+      ]
+    },
+    {
+      "name": "mobbin",
+      "description": "Mobbin plugin",
+      "source": {
+        "source": "github",
+        "repo": "mobbin/skills"
+      }
+    },
+    {
+      "name": "refactoring-ui",
+      "description": "minosx31/refactoring-ui-skill",
+      "source": {
+        "source": "github",
+        "repo": "minosx31/refactoring-ui-skill"
+      }
+    },
+    {
+      "name": "find-skills",
+      "description": "vercel-labs/skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/vercel-labs/skills.git",
+        "path": "skills"
+      },
+      "skills": [
+        "./find-skills"
+      ]
+    }
   ]
 }
