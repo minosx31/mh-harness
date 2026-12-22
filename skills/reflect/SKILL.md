@@ -50,7 +50,7 @@ List each Backlog item in the summary. File it to a tracker only when the user n
 
 Never edit a skill under `~/.claude/plugins/cache/`. That copy is replaced on the next plugin update. Before approval, show each edit's destination:
 
-- An `mh-harness` skill: its source in the harness repo, the folder the `mh-local` marketplace points at (`claude plugin marketplace list` shows it). After editing, bump `version` in `.claude-plugin/plugin.json`, per the repo README.
+- An `mh-harness` skill: its source in a local clone of the harness repo (`claude plugin marketplace list` shows the GitHub repo behind `mh-local`). The edit reaches installed copies once it is on `master`, per the repo README.
 - A project skill: `.claude/skills/<skill>/`. A personal skill: `~/.claude/skills/<skill>/`.
 - Any other plugin's skill: copy the folder to `~/.claude/skills/<skill>/` and edit the copy.
 

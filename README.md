@@ -59,6 +59,7 @@ Examples:
 | `teach` | You want to actually understand a change or subsystem; runs `how` + `why` and explains plainly. |
 | `recall` | Rebuild your recent context on a topic from past transcripts plus git/gh and the shared record. |
 | `in-your-own-words` | Have it restate your goal and problem before any work. |
+| `reframe` | Learn the expert words for what you're building, then get your description rewritten with them. |
 | `sharpen` | Rewrite a prompt to be deeper, not bigger, before you send it. Does not do the task. |
 | `tdd` | Failing test first, when the bug has a cheap local test path. |
 | `create-verification-skill` | Generate `.claude/skills/verify-<app>/` so agents can launch, drive, and prove your app's behavior. |
@@ -67,9 +68,10 @@ Examples:
 | `architect` | Settle types, signatures, and module shape before implementing. Add "with checkpoint" to stop before code. |
 | `arena` | Compare N competing designs or implementations, pick a base, graft the best parts. |
 | `swarm` | Fan out parallel workers for coverage (test matrix, many files, races). |
-| `interrogate` | Adversarial multi-reviewer pass on a diff or design before shipping. |
+| `interrogate` | Adversaries try to break a diff or design; only findings proven by a run survive. |
 | `blast-radius` | What could this small diff break outside itself? |
 | `correct` | Agents keep making the same mistake here; make it impossible (lint, types, tests). |
+| `no-prose` | Audit agent instructions: turn enforceable rules into checks, test whether the rest earns its place. |
 | `no-comments` | Strip narration comments from a diff before review. |
 | `benchmark-checklist` | Before you trust or report a perf number. |
 | `show-me-your-work` | Keep a TSV decision log for long or unattended runs. |
@@ -77,6 +79,7 @@ Examples:
 | `unslop` | Remove AI tells from prose. |
 | `technical-writing` | Docs, RFCs, READMEs, PR descriptions, commit messages. |
 | `typescript-best-practices` | Reading or editing `.ts` / `.tsx`. |
+| `sync-pstack` | See what upstream pstack changed since the last review and pick what to adapt. |
 | `ketchup` | Catch me up on what changed since my last message. |
 | `bro` | Restate the last reply in plain words. |
 | `principle-<name>` | Steer with one named rule, e.g. `/mh-harness:principle-laziness-protocol`. Full list: `ls skills \| grep principle-`. |
@@ -87,7 +90,7 @@ Edit, commit, push. `plugin.json` has no `version` on purpose: each commit count
 
     claude plugin marketplace update mh-local && claude plugin update mh-harness@mh-local
 
-To see what upstream pstack changed since the import, diff its current `pstack/skills/` against this repo's first commit.
+To bring in upstream pstack changes, run `/mh-harness:sync-pstack`. The last upstream commit reviewed is in `skills/sync-pstack/reviewed-commit`.
 
 ## What changed from upstream
 
@@ -96,11 +99,12 @@ To see what upstream pstack changed since the import, diff its current `pstack/s
 - `cursor-team-kit` skills → local equivalents: `/deslop` → `/simplify`, `control-ui`/`control-cli` → project verification skill, Playwright, or `/run`. `create-skill` → `writing-for-agents`.
 - Transcript paths → `~/.claude/projects/<workspace-slug>/`.
 - Cursor cloud agents → local background subagents with `isolation: "worktree"`, or cloud sessions (`claude --cloud`) for work that must outlive the session (Orchestrate, Autopilot). Orchestrate's store lives at `~/.claude/projects/<workspace-slug>/orchestrate/<project>/` (`ORCH_STORE`).
-- Worktree cleanup targets Linux/WSL: iOS simulator and Cursor cache steps → bun/npm/pnpm/uv/Docker caches; `worktree-audit.sh` scans Claude Code transcripts. It needs `jq` and a real `rg` binary on PATH.
+- Worktree cleanup targets Linux/WSL: iOS simulator and Cursor cache steps → bun/npm/pnpm/uv/Docker caches; `worktree-audit.sh` scans Claude Code transcripts. It needs `jq` on PATH for the PR column.
 - `ketchup` and `bro` imported (Autopilot replies use ketchup); `/visualize` → Mermaid charts.
 - Added in 0.3.0 from upstream 0.15.32: recall, teach, sharpen, in-your-own-words, tdd, reflect, create-verification-skill, maintain-verification-skill. Transcript paths → `~/.claude/projects/<slug>/<session-id>.jsonl`; `.cursor/skills` → `.claude/skills`; reflect's Grok tooling seat → `sonnet`, `create-skill` → `writing-for-agents`, and edits to harness skills go to this repo instead of a `~/.cursor/skills` copy; teach's image generation → ASCII sketches or screenshots.
 - poteto-mode re-reads its active playbook after a context compaction. Claude Code re-attaches invoked skills on compaction (checked in a compacted transcript: the `invoked_skills` attachment carried poteto-mode's full SKILL.md) but not the playbook file the agent read.
-- Not imported: setup-pstack, automate-me, poteto-help, make-bot-ui, statechart, ketchup-video, formal-verification skills.
+- Synced selectively with upstream 0.15.51. Taken: shorter principles, unslop, technical-writing, how, architect and interrogate; the eval controls; `worker.md`, goal restating and Autopilot's blocking rule; script fixes; new `reframe` and `no-prose`. `architect` keeps its opt-in checkpoint. Kept ours on purpose: the Claude model table, `why`, `reflect`, and the babysit, opening-a-pr, multi-phase-plan, autopilot-stack and orchestrate playbooks.
+- Not imported: setup-pstack, automate-me, poteto-help, make-bot-ui, statechart, ketchup-video, formal-verification skills. `sync-pstack` skips these too.
 
 ## Install
 
