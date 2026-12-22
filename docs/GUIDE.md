@@ -110,7 +110,7 @@ Most changes need none of this. A rough ladder:
 | Situation | Reach for |
 |---|---|
 | Small finished change you're unsure about | `interrogate` |
-| Crosses function boundaries or moves ownership | `architect` (brings `arena` with it; poteto-mode triggers it by itself) |
+| Crosses function boundaries or moves ownership | `architect` (sketches two shapes and picks one; poteto-mode triggers it by itself) |
 | Standalone decision: naming, format, algorithm | `arena` |
 | Coverage matrix, parallel checks, or a race | `swarm` |
 | A question you could answer by running something | a prototype, not a debate |
@@ -129,7 +129,7 @@ Examples:
 Notes:
 
 - `arena` repeats **one** brief N times and grafts the best parts. `swarm` splits **different** slices and aggregates. Don't use arena for coverage.
-- `interrogate` and `arena` panels are mixed opus/sonnet seats with fresh contexts, not different model families as upstream. Agreement between seats is weaker evidence than it is in pstack; read the dismissed findings too.
+- `interrogate` and `arena` panels are mixed opus/sonnet seats with fresh contexts, not different model families as upstream. Agreement between seats is weaker evidence than it is in pstack. `interrogate` reports only findings a rerun confirmed, plus a count of what it dropped.
 - Don't spend `interrogate` on a plan with no code. Reviewers invent risks. Prototype, then review what got built.
 - For shared code, ask for the README or tutorial first; it forces the caller's view and becomes the target.
 
@@ -258,6 +258,6 @@ Mid-run corrections are one line. The right name does more than a paragraph:
 - Trusting an unvetted number. Run `benchmark-checklist`.
 - Correcting the same mistake by hand instead of `correct`.
 - `arena` for coverage (use `swarm`).
-- Accepting every review comment. `interrogate` sorts and dismisses with reasons; you can override.
+- Accepting every review comment. `interrogate` keeps only findings proven by a run.
 - Reporting success off a green build.
 - Forgetting the `mh-harness:` prefix, or forgetting to push after editing the harness.

@@ -16,12 +16,14 @@ The Principles section below grounds every trigger. In your reply, name each pri
 
 Remaining triggers:
 
+- First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
+- Starting any agent or cloud session → the first line of its brief is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. A cloud session cannot read that path, so paste the file's rules into its brief instead.
 - Nontrivial change, architecture decision, or "are we sure?" → the **how** skill.
 - About to `AskUserQuestion` on a "which approach", "how should I", or "what should this do" fork → classify it before you ask. If the answer is a fact you could observe by running something (behavior, timing, layout, output, perf, even whether an eval separates), it is not the human's to answer. Sketch it via the Prototype playbook (`playbooks/prototype.md`) and let the result decide. If the task is a read-only Investigation whose deliverable is a cited answer, stay in it and answer from the evidence rather than building a sketch. Reserve the question for a genuine product or preference call no experiment can settle. Under a full-autonomy grant, decide a call the grant covers, act on it, and report it, with no reply word and no offer. Under the grant, for a call only the operator can make, apply a default, report it with a full explanation, and say in plain words what the operator could tell you to do instead. The operator answers in their own words. Never give a shorthand token to type back. Gates the operator named and the Always-pause list in Autonomy still need the operator.
 - Any code → name the data shape first, and choose its organizing structure per **principle-model-the-domain**.
-- Code crossing a function boundary → the **architect** skill, parallel design exploration before implementing.
+- Code crossing a function boundary → the **architect** skill, two sketched shapes before implementing.
 - Parallel fan-out → the **swarm** skill for coverage matrices, races, gauntlets, and exploration partitions. Use **arena** for design or code bakeoffs with base selection and grafting.
-- Contested design → the **interrogate** skill (multi-model adversarial) before shipping.
+- Contested design → the **interrogate** skill (adversaries who must prove each finding with a run) before shipping.
 - Nontrivial multi-step → write the throughput checkpoint (Feature step 3).
 - Any prose surface, your reply to the user included → the **unslop** skill. Write the reply per **Writing the reply**. Agent-facing prose also follows the **writing-for-agents** skill.
 - Docs, RFCs, readmes, PR descriptions, or commit messages → the **technical-writing** skill (`/technical-writing`).
@@ -97,13 +99,13 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 | Role | `model` | `effort` |
 |---|---|---|
-| Code delegates (feature, refactoring, bug-fix, perf-issue, hillclimb), swarm workers, `how` explorers, `why` investigators | `sonnet` | `high` |
+| Code delegates (feature, refactoring, bug-fix, perf-issue, hillclimb), swarm workers, `why` investigators | `sonnet` | `high` |
 | Judgment and prose, hardest tasks (cross-cutting design, gnarly concurrency, subtle algorithms), `how` explainers, judges | `opus` | `xhigh` |
 | Trivial mechanical edits | `haiku` | `medium` |
 
 Work that must outlive this session (multi-day programs, PR owners the user steps away from) runs as a cloud session started with `claude --cloud "<brief>"` through Bash, resumed with `claude -p "<message>" --cloud <session-id>`, and pulled back with `claude --teleport`. Record each session id where the playbook says to record agent ids.
 
-Read-only roles (explorers, investigators, reviewers, judges) use `subagent_type: "Explore"` or tell the agent in its brief that it must not edit files. The Agent tool has no `readonly` flag.
+Read-only roles (explainers, investigators, judges) use `subagent_type: "Explore"` or tell the agent in its brief that it must not edit files. The Agent tool has no `readonly` flag.
 
 **Match the model to the job.** Start from the role's row. Raise `effort` one step, up to `max`, for the hardest or subtlest work. Lower it for routine work. A diverse panel (`interrogate`, `arena`) stays diverse by mixing `opus` and `sonnet` seats, each with a fresh context and its own lens, since every seat is the same model family.
 
