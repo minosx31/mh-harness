@@ -13,7 +13,7 @@ You don't name a playbook or list skills. "repro first" plus a checkable outcome
 - Install (see README), then start a **new session**. Skills load at session start.
 - Every skill is `disable-model-invocation: true`. Claude never picks one by itself. You type `/mh-harness:<skill>`, or poteto-mode routes to it.
 - **Permissions decide how autonomous a run can be.** poteto-mode proceeds on reversible work without asking, but Claude Code's permission prompts still stop it. For long runs, use auto mode or allowlist the commands your project needs (`/fewer-permission-prompts` builds an allowlist from your transcripts). A run that waits on a prompt all night has done nothing.
-- Models are fixed in poteto-mode's Subagents table: `sonnet` for code delegates and explorers, `opus` for judgment and prose, `haiku` for mechanical edits. There is no `setup-pstack`. To change a role's model, edit that table and bump the version (README, "Changing the harness").
+- Models are fixed in poteto-mode's Subagents table: `sonnet` for code delegates and explorers, `opus` for judgment and prose, `haiku` for mechanical edits. There is no `setup-pstack`. To change a role's model, edit that table, commit and push (README, "Changing the harness").
 
 ## 2. Prompting poteto-mode
 
@@ -239,12 +239,12 @@ Mid-run corrections are one line. The right name does more than a paragraph:
 
 ## 9. Make it yours
 
-- **A session that taught you something → `/mh-harness:reflect that took too long. capture what we learned.`** Three reviewers (judgment and divergent on `opus`, tooling on `sonnet`) read this session's transcript; a synthesizer sorts proposals into Accepted, Rejected, and Backlog. Nothing changes until you approve rows. Edits to harness skills land in this repo, so bump the version afterwards. Approve a row only if it would change a future decision.
+- **A session that taught you something → `/mh-harness:reflect that took too long. capture what we learned.`** Three reviewers (judgment and divergent on `opus`, tooling on `sonnet`) read this session's transcript; a synthesizer sorts proposals into Accepted, Rejected, and Backlog. Nothing changes until you approve rows. Edits to harness skills land in this repo, so commit and push afterwards. Approve a row only if it would change a future decision.
 - **Same mistake twice → `/mh-harness:correct`.** `reflect` improves skills from one session; `correct` changes the repo so the mistake class can't come back. It mines commits, reverts, and review comments for mistake classes, then fixes each at the strongest level that works: architecture, then types or lint, then a test, then a written rule. It proves each new check fails on a real past mistake.
 - **Writing a skill → `/mh-harness:poteto-mode write a skill for verifying migrations in this repo`.** Routes to the Authoring a skill playbook (with `writing-for-agents`), which validates frontmatter and links. Don't write a `SKILL.md` freehand. A skill that drives your app is a verification skill: use `create-verification-skill` instead.
 - **Testing a skill change → `/mh-harness:poteto-mode run the eval playbook on this skill change. same task for both variants, candidates stay blind.`** Candidates never see the words "eval" or "candidate"; one judge scores under neutral labels. Read the outputs yourself before trusting the verdict.
 - **Docs → `/mh-harness:technical-writing review the readme changes`.**
-- Don't edit a skill mid-task because it misbehaved. Fix it in its own change and bump the version.
+- Don't edit a skill mid-task because it misbehaved. Fix it in its own commit and push it.
 
 ## Pitfalls
 
@@ -260,4 +260,4 @@ Mid-run corrections are one line. The right name does more than a paragraph:
 - `arena` for coverage (use `swarm`).
 - Accepting every review comment. `interrogate` sorts and dismisses with reasons; you can override.
 - Reporting success off a green build.
-- Forgetting the `mh-harness:` prefix, or forgetting to bump the version after editing the harness.
+- Forgetting the `mh-harness:` prefix, or forgetting to push after editing the harness.

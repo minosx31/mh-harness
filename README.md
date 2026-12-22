@@ -83,11 +83,11 @@ Examples:
 
 ### Changing the harness
 
-The installed copy is a snapshot in `~/.claude/plugins/cache/`, and `plugin update` only installs a higher version. After editing this repo, bump `version` in `.claude-plugin/plugin.json`, commit, then:
+Edit, commit, push. `plugin.json` has no `version` on purpose: each commit counts as a new version, so there is nothing to bump. Machines with auto-update on pick it up in a later session; to pull it now:
 
     claude plugin marketplace update mh-local && claude plugin update mh-harness@mh-local
 
-New sessions pick up the change. To see what upstream pstack changed since the import, diff its current `pstack/skills/` against this repo's first commit.
+To see what upstream pstack changed since the import, diff its current `pstack/skills/` against this repo's first commit.
 
 ## What changed from upstream
 
@@ -104,5 +104,35 @@ New sessions pick up the change. To see what upstream pstack changed since the i
 
 ## Install
 
-    claude plugin marketplace add ~/Projects/mh-harness
-    claude plugin install mh-harness@mh-local
+On each machine:
+
+    claude plugin marketplace add minosx31/mh-harness
+    claude plugin install mh-all@mh-local
+
+`mh-all` contains nothing itself; its dependencies (`bundle/.claude-plugin/plugin.json`) install this harness and every third-party source listed in `.claude-plugin/marketplace.json`.
+
+Then turn on auto-update, which is off by default for third-party marketplaces: `/plugin` → Marketplaces → `mh-local`, or in `~/.claude/settings.json`:
+
+    "extraKnownMarketplaces": {
+      "mh-local": {
+        "source": { "source": "github", "repo": "minosx31/mh-harness" },
+        "autoUpdate": true
+      }
+    }
+
+## Adding skills
+
+- **Your own:** create `skills/<name>/SKILL.md`. It becomes `/mh-harness:<name>`.
+- **Someone else's repo:** add an entry to `.claude-plugin/marketplace.json` and its name to `dependencies` in `bundle/.claude-plugin/plugin.json`. For a repo that keeps its skills in `skills/`:
+
+      {
+        "name": "vercel",
+        "description": "Selected vercel-labs/agent-skills",
+        "source": { "source": "git-subdir", "url": "https://github.com/vercel-labs/agent-skills.git", "path": "skills" },
+        "skills": ["./react-best-practices", "./web-design-guidelines"]
+      }
+
+  `"path": "skills"` skips the repo's own `plugin.json`, so updates follow its commits rather than its version number. Add `"sha": "<40-char commit>"` to `source` to freeze a source you don't want updating itself.
+- **A plugin from the official marketplace:** add `{ "name": "<plugin>", "marketplace": "claude-plugins-official" }` to `dependencies`.
+
+Then commit and push.
